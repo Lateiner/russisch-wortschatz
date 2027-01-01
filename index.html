@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ПРИВЕТ! - Тетрадь 1 - Часть 1 · Schwedenrätsel</title>
+  <meta name="description" content="Interaktives Schwedenrätsel (RU–DE & DE–RU) mit Lösungswörtern, Lösungen, Bildschirmtastatur und Druckversion für Schüler." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F6FA;
+      --surface: #FFFFFF;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --ink: #0F172A;
+      --muted: #475569;
+      --muted-light: #64748B;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --blue-mid: #DBEAFE;
+      --blue-strong: #BFDBFE;
+      --teal: #0D9488;
+      --teal-soft: #F0FDFA;
+      --teal-mid: #CCFBF1;
+      --teal-strong: #99F6E4;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+      --amber-ink: #92400E;
+      --green: #059669;
+      --green-soft: #ECFDF5;
+      --green-ink: #065F46;
+      --red: #DC2626;
+      --red-soft: #FEF2F2;
+      --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+      --font-display: "Rubik", "Manrope", system-ui, sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    button { font-family: inherit; cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav { display: flex; align-items: center; gap: 24px; }
+    .nav-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 19px 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      transition: color 0.15s, border-color 0.15s;
+    }
+    .nav-btn:hover { color: var(--ink); }
+    .nav-btn.active-blue { color: var(--blue); border-bottom-color: var(--blue); }
+    .nav-btn.active-teal { color: var(--teal); border-bottom-color: var(--teal); }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-primary:hover { background: #1E293B; }
+
+    .mobile-tabs {
+      display: none;
+      border-top: 1px solid var(--border-soft);
+      background: #F8FAFC;
+      padding: 6px 8px;
+      gap: 4px;
+    }
+    .mobile-tabs button {
+      flex: 1;
+      border: none;
+      border-radius: 7px;
+      padding: 9px 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .mobile-tabs button.active-blue { background: var(--blue); color: #fff; }
+    .mobile-tabs button.active-teal { background: var(--teal); color: #fff; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 24px 20px 40px; }
+    .hero {
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(203,213,225,0.85);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .hero-meta { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .sep { margin: 0 8px; color: #94A3B8; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #F1F5F9;
+      color: var(--ink);
+      white-space: nowrap;
+      transition: background 0.12s;
+    }
+    .tool-btn:hover { background: #E2E8F0; }
+    .tool-btn.active-check { background: var(--teal); color: #fff; }
+    .tool-btn.active-solve { background: var(--blue); color: #fff; }
+    .tool-btn.hint { background: var(--amber-soft); color: var(--amber-ink); }
+    .tool-btn.danger { background: var(--red); color: #fff; }
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      background: transparent;
+      color: var(--muted);
+    }
+    .icon-btn:hover { background: #F1F5F9; color: var(--ink); }
+    .icon-btn.on { background: var(--blue-mid); color: #1D4ED8; }
+
+    .progress-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; padding: 0 2px; }
+    .progress-track { flex: 1; height: 8px; border-radius: 99px; background: rgba(203,213,225,0.75); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; transition: width 0.25s ease; }
+    .progress-label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+    .victory {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--green-soft);
+      border: 1px solid rgba(16,185,129,0.4);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+    }
+    .victory.show { display: flex; }
+    .victory h3 { margin: 0; font-family: var(--font-display); font-size: 16px; color: var(--green-ink); }
+    .victory p { margin: 2px 0 0; font-size: 12px; color: #047857; }
+    .victory button {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .clue-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      border: 1px solid var(--blue-strong);
+      background: var(--blue-soft);
+    }
+    .clue-bar.teal { border-color: var(--teal-strong); background: var(--teal-soft); }
+    .clue-bar-nav {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border: none;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.08);
+    }
+    .clue-bar-center { flex: 1; min-width: 0; text-align: center; }
+    .clue-bar-meta { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .clue-bar-word {
+      margin: 2px 0 0;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .play-layout { display: grid; grid-template-columns: 1fr 290px; gap: 20px; align-items: start; }
+    .stage-card, .side-card, .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .grid-scroll { overflow-x: auto; text-align: center; padding-bottom: 4px; }
+
+    .sr-grid {
+      display: inline-grid;
+      gap: 1px;
+      padding: 1px;
+      background: #CBD5E1;
+      border-radius: 8px;
+      user-select: none;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.08);
+    }
+    .sr-grid.print { background: #1E293B; border-radius: 2px; box-shadow: none; }
+    .sr-empty { background: #E2E8F0; }
+    .sr-grid.print .sr-empty { background: #FFFFFF; }
+    .sr-clue-cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #EFF6FF;
+    }
+    .sr-clue-cell.teal { background: #F0FDFA; }
+    .sr-grid.print .sr-clue-cell { background: #F1F5F9 !important; }
+    .sr-clue-item {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.08;
+      font-weight: 700;
+      color: #1E293B;
+      border: none;
+      background: transparent;
+      word-break: normal;
+      overflow-wrap: normal;
+      hyphens: manual;
+    }
+    .sr-clue-item span.cl-line { display: block; white-space: nowrap; line-height: 1.08; }
+    .sr-clue-item.split-top { border-bottom: 1px solid #94A3B8; }
+    .sr-clue-item.active { background: #BFDBFE; }
+    .sr-clue-cell.teal .sr-clue-item.active { background: #99F6E4; }
+    .sr-arrow-r { position: absolute; right: 1px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+    .sr-arrow-d { position: absolute; bottom: 1px; left: 50%; transform: translateX(-50%); pointer-events: none; }
+
+    .sr-letter {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: #FFFFFF;
+      color: #0F172A;
+      font-family: var(--font-display);
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0;
+    }
+    .sr-letter.sol-cell { background: #FFFBEB; box-shadow: inset 0 0 0 1.5px #D97706; z-index: 1; }
+    .sr-grid.print .sr-letter.sol-cell { background: #FFFBEB !important; box-shadow: inset 0 0 0 1.4px #0F172A; }
+    .sr-letter.in-word { background: #DBEAFE; }
+    .sr-letter.in-word.teal { background: #CCFBF1; }
+    .sr-letter.sol-cell.in-word { background: #FDE68A; }
+    .sr-letter.selected { background: #BFDBFE; box-shadow: inset 0 0 0 2.5px #2563EB; z-index: 3; }
+    .sr-letter.selected.teal { background: #99F6E4; box-shadow: inset 0 0 0 2.5px #0D9488; }
+    .sr-letter.solved-view { background: #F0FDF4; color: #065F46; }
+    .sr-letter.sol-cell.solved-view { background: #FEF3C7; color: #78350F; }
+    .sr-grid.print .sr-letter.solved-view { background: #FFFFFF; color: #0F172A; }
+    .sr-grid.print .sr-letter.sol-cell.solved-view { background: #FEF3C7 !important; color: #0F172A; }
+    .sr-letter.check-ok { background: #ECFDF5; color: #047857; }
+    .sr-letter.sol-cell.check-ok { background: #FEF3C7; color: #065F46; }
+    .sr-letter.check-bad { background: #FEF2F2; color: #B91C1C; }
+    .sr-sol-num {
+      position: absolute;
+      top: 1px;
+      left: 2.5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      line-height: 1;
+      color: #B45309;
+      pointer-events: none;
+    }
+    .sr-grid.print .sr-sol-num { color: #0F172A; }
+    .sr-mark {
+      position: absolute;
+      right: 2px;
+      bottom: 1px;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* Solution word box */
+    .sol-strip {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .sol-strip.print {
+      margin-top: 10px;
+      border: none;
+      border-top: 1px solid #CBD5E1;
+      border-radius: 0;
+      background: transparent;
+      flex-direction: column;
+      padding: 8px 0 0;
+      gap: 6px;
+    }
+    .sol-strip-title { font-size: 12px; font-weight: 700; color: var(--amber-ink); }
+    .sol-strip-sub { font-size: 11px; color: #B45309; margin-top: 2px; }
+    .sol-strip-sub.ok { color: #047857; font-weight: 700; }
+    .sol-boxes { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .sol-box {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 7px;
+      border: 1.5px solid #D97706;
+      background: #FFFFFF;
+      color: #0F172A;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      padding: 0;
+    }
+    .sol-box.ok { background: #ECFDF5; border-color: #059669; color: #065F46; }
+    .sol-box.bad { background: #FEF2F2; border-color: #DC2626; color: #B91C1C; }
+    .sol-box.print { width: 30px; height: 30px; font-size: 14px; border-color: #0F172A; background: #fff !important; color: #0F172A !important; }
+    .sol-box .n {
+      position: absolute;
+      top: 1px;
+      left: 3px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      color: #B45309;
+      line-height: 1;
+    }
+    .sol-box.print .n { font-size: 8px; color: #0F172A; }
+
+    .kb {
+      margin: 14px auto 0;
+      max-width: 680px;
+      background: rgba(226,232,240,0.85);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kb-row { display: flex; justify-content: center; gap: 5px; }
+    .kb-key {
+      flex: 1;
+      max-width: 52px;
+      min-width: 0;
+      height: 44px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      box-shadow: 0 1px 0 #94A3B8;
+    }
+    .kb-key:active { transform: translateY(1px); background: #E2E8F0; }
+    .kb-key.special { flex: 0 0 auto; min-width: 50px; padding: 0 10px; background: #F1F5F9; font-size: 13px; }
+    .kb-key.next-blue { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .kb-key.next-teal { background: var(--teal); border-color: var(--teal); color: #fff; }
+
+    .side-card h2 { margin: 0 0 12px; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .word-list { max-height: 520px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+    .word-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 10px;
+      background: transparent;
+      color: #334155;
+      font-size: 12px;
+      text-align: left;
+    }
+    .word-item:hover { background: #F1F5F9; }
+    .word-item.active-blue { background: var(--blue-mid); color: #1E3A8A; font-weight: 700; }
+    .word-item.active-teal { background: var(--teal-mid); color: #134E4A; font-weight: 700; }
+    .word-item.done { background: var(--green-soft); color: var(--green-ink); }
+    .word-item span.txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .segmented { display: inline-flex; background: #E2E8F0; border-radius: 8px; padding: 4px; gap: 4px; flex-wrap: wrap; }
+    .segmented button { border: none; border-radius: 6px; padding: 7px 13px; font-size: 12px; font-weight: 600; background: transparent; color: var(--muted); white-space: nowrap; }
+    .segmented button.active { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(15,23,42,0.08); }
+
+    .search-input { width: 100%; max-width: 340px; border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font-size: 14px; font-family: inherit; background: #fff; color: var(--ink); }
+    table.vocab-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    table.vocab-table th { text-align: left; padding: 11px 14px; background: #F8FAFC; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+    table.vocab-table td { padding: 10px 14px; border-bottom: 1px solid var(--border-soft); }
+    .reveal-btn { border: 1px dashed #94A3B8; background: #F1F5F9; color: var(--muted); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 600; }
+    .sol-grid-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px 24px; font-size: 13px; }
+    .sol-row { display: flex; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--border-soft); }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(15,23,42,0.45); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 430px; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px; box-shadow: 0 20px 50px rgba(15,23,42,0.2); }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .modal-head h2 { margin: 0; font-family: var(--font-display); font-size: 18px; }
+    .modal-opt { display: block; width: 100%; text-align: left; border: 1px solid var(--border-soft); background: #F8FAFC; border-radius: 10px; padding: 12px 14px; margin-top: 8px; }
+    .modal-opt:hover { border-color: var(--blue); background: var(--blue-soft); }
+    .modal-opt strong { display: block; font-size: 14px; color: var(--ink); }
+    .modal-opt span { display: block; font-size: 12px; color: var(--muted-light); margin-top: 2px; }
+
+    footer { border-top: 1px solid rgba(203,213,225,0.7); background: rgba(255,255,255,0.75); padding: 16px 20px; font-size: 12px; color: var(--muted-light); }
+    .footer-inner { max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+    .print-only { display: none; }
+    @media (max-width: 1024px) { .play-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) {
+      .nav { display: none; }
+      .mobile-tabs { display: flex; }
+      .topbar-inner { height: 54px; padding: 0 14px; }
+      .container { padding: 16px 12px 32px; }
+      .kb-key { height: 42px; font-size: 14px; }
+      .sol-strip { justify-content: center; text-align: center; }
+    }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      html, body { background: #fff !important; color: #000 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .print-page { page-break-after: always; break-after: page; }
+      .print-page:last-child { page-break-after: auto; break-after: auto; }
+      .print-head { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0F172A; padding-bottom: 6px; margin-bottom: 8px; }
+      .print-head h2 { margin: 0; font-family: var(--font-display); font-size: 18px; }
+      .print-head small { display: block; font-size: 11px; color: #334155; }
+      .print-foot { display: flex; justify-content: space-between; border-top: 1px solid #CBD5E1; padding-top: 5px; margin-top: 10px; font-size: 10px; color: #64748B; }
+      .print-vocab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 11px; }
+      .print-vocab-grid table { width: 100%; border-collapse: collapse; }
+      .print-vocab-grid th { background: #F1F5F9; border-bottom: 1px solid #0F172A; padding: 4px 6px; text-align: left; }
+      .print-vocab-grid td { border-bottom: 1px solid #CBD5E1; padding: 4px 6px; }
+    }
+  </style>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
+<body>
+  <div id="print-root" class="print-only"></div>
+
+  <div id="app" class="no-print">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand" id="brand-link">
+          <svg width="18" height="18" viewBox="0 0 18 18" style="border-radius:4px;border:1px solid #CBD5E1;flex-shrink:0" aria-hidden="true">
+            <rect x="0" y="0" width="18" height="6" fill="#FFFFFF"/>
+            <rect x="0" y="6" width="18" height="6" fill="#2563EB"/>
+            <rect x="0" y="12" width="18" height="6" fill="#DC2626"/>
+          </svg>
+          ПРИВЕТ!
+        </a>
+        <nav class="nav" id="desktop-nav">
+          <button type="button" class="nav-btn" data-tab="ru-de">RU → DE</button>
+          <button type="button" class="nav-btn" data-tab="de-ru">DE → RU</button>
+          <button type="button" class="nav-btn" data-tab="solutions">Lösungen</button>
+          <button type="button" class="nav-btn" data-tab="vocab">Vokabelliste</button>
+        </nav>
+        <button type="button" class="btn-primary" id="open-print-btn">Drucken</button>
+      </div>
+      <div class="mobile-tabs" id="mobile-nav">
+        <button type="button" data-tab="ru-de">RU → DE</button>
+        <button type="button" data-tab="de-ru">DE → RU</button>
+        <button type="button" data-tab="solutions">Lösungen</button>
+        <button type="button" data-tab="vocab">Vokabeln</button>
+      </div>
+    </header>
+
+    <main class="container" id="top">
+      <div class="hero">
+        <div>
+          <h1>ПРИВЕТ! - Тетрадь 1 - Часть 1</h1>
+          <p class="hero-meta" id="hero-meta">Interaktives Schwedenrätsel</p>
+        </div>
+      </div>
+      <div id="view-root"></div>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <span>ПРИВЕТ! - Тетрадь 1 - Часть 1 · Schwedenrätsel RU–DE & DE–RU</span>
+        <span>Fortschritt wird lokal auf diesem Gerät gespeichert</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="print-modal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Druckversion wählen</h2>
+        <button type="button" class="icon-btn" id="close-print-btn" aria-label="Schließen">✕</button>
+      </div>
+      <p style="margin:0 0 12px;font-size:12px;color:#64748B;">Optimiert für DIN A4 Hochformat.</p>
+      <button type="button" class="modal-opt" data-print="current-blank">
+        <strong id="print-cur-label">Aktuelles Arbeitsblatt</strong>
+        <span>1 Seite A4 · ohne Lösung (mit Lösungswort-Feldern)</span>
+      </button>
+      <button type="button" class="modal-opt" data-print="current-solved">
+        <strong id="print-cur-sol-label">Aktuelles Lösungsblatt</strong>
+        <span>1 Seite A4 · mit Lösung & Lösungswort</span>
+      </button>
+      <button type="button" class="modal-opt" data-print="both-blank">
+        <strong>Beide Arbeitsblätter (RU–DE & DE–RU)</strong>
+        <span>2 Seiten A4 · Schüler-Druckversion</span>
+      </button>
+      <button type="button" class="modal-opt" data-print="both-solved">
+        <strong>Beide Lösungsblätter</strong>
+        <span>2 Seiten A4 · RU–DE & DE–RU mit Lösungen</span>
+      </button>
+      <button type="button" class="modal-opt" data-print="full-pack">
+        <strong>Komplettpaket</strong>
+        <span>5 Seiten A4 · 2 Rätsel + 2 Lösungen + Vokabelliste</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const VOCAB_TITLE = "ПРИВЕТ! - Тетрадь 1 - Часть 1";
+    const PUZZLES = {"ru-de":{"mode":"ru-de","title":"Russisch → Deutsch","subtitle":"Lies den russischen Hinweis und trage das deutsche Wort ein.","answerLang":"de","rows":19,"cols":17,"solutionWord":{"word":"RUSSLAND","meaningHint":"Übertrage die markierten Buchstaben 1–8","cells":[{"index":1,"letter":"R","row":12,"col":5},{"index":2,"letter":"U","row":5,"col":10},{"index":3,"letter":"S","row":15,"col":13},{"index":4,"letter":"S","row":18,"col":6},{"index":5,"letter":"L","row":11,"col":9},{"index":6,"letter":"A","row":7,"col":16},{"index":7,"letter":"N","row":4,"col":1},{"index":8,"letter":"D","row":1,"col":5}]},"words":[{"id":15,"answer":"RESTAURANT","clue":"ресторан","vocabRef":"ресторан — Restaurant","row":12,"col":5,"dir":"across","clueRow":12,"clueCol":4,"arrow":"right"},{"id":25,"answer":"WIR","clue":"мы","vocabRef":"мы — wir","row":10,"col":11,"dir":"down","clueRow":9,"clueCol":11,"arrow":"down"},{"id":33,"answer":"ES","clue":"оно","vocabRef":"оно — es","row":11,"col":7,"dir":"down","clueRow":10,"clueCol":7,"arrow":"down"},{"id":31,"answer":"ER","clue":"он","vocabRef":"он — er","row":11,"col":5,"dir":"down","clueRow":10,"clueCol":5,"arrow":"down"},{"id":36,"answer":"UND","clue":"и","vocabRef":"и — und","row":11,"col":13,"dir":"down","clueRow":10,"clueCol":13,"arrow":"down"},{"id":32,"answer":"SIE","clue":"она (Sg.)","vocabRef":"она — sie (Sg.)","row":11,"col":3,"dir":"across","clueRow":11,"clueCol":2,"arrow":"right"},{"id":35,"answer":"KLAR","clue":"ясно","vocabRef":"ясно — klar","row":10,"col":9,"dir":"down","clueRow":9,"clueCol":9,"arrow":"down"},{"id":9,"answer":"TASCHE","clue":"сумка","vocabRef":"сумка — Tasche, Handtasche","row":9,"col":3,"dir":"down","clueRow":8,"clueCol":3,"arrow":"down"},{"id":6,"answer":"KATER","clue":"кот","vocabRef":"кот — Kater","row":9,"col":1,"dir":"across","clueRow":9,"clueCol":0,"arrow":"right"},{"id":2,"answer":"KAKAO","clue":"какао","vocabRef":"какао — Kakao","row":9,"col":1,"dir":"down","clueRow":8,"clueCol":1,"arrow":"down"},{"id":5,"answer":"ABER","clue":"а","vocabRef":"а — aber, und","row":6,"col":5,"dir":"down","clueRow":5,"clueCol":5,"arrow":"down"},{"id":1,"answer":"MAMA","clue":"мама","vocabRef":"мама — Mama, Mutti","row":6,"col":2,"dir":"down","clueRow":5,"clueCol":2,"arrow":"down"},{"id":19,"answer":"TAXI","clue":"такси","vocabRef":"такси — Taxi","row":6,"col":4,"dir":"across","clueRow":6,"clueCol":3,"arrow":"right"},{"id":10,"answer":"METRO","clue":"метро","vocabRef":"метро — Metro, U-Bahn","row":14,"col":2,"dir":"across","clueRow":14,"clueCol":1,"arrow":"right"},{"id":22,"answer":"TENNIS","clue":"теннис","vocabRef":"теннис — Tennis, Tennisspiel","row":2,"col":7,"dir":"down","clueRow":1,"clueCol":7,"arrow":"down"},{"id":12,"answer":"KONTAKT","clue":"контакт","vocabRef":"контакт — Kontakt, Verbindung","row":2,"col":4,"dir":"across","clueRow":2,"clueCol":3,"arrow":"right"},{"id":8,"answer":"SAMOWAR","clue":"самовар","vocabRef":"самовар — Samowar","row":7,"col":7,"dir":"across","clueRow":7,"clueCol":6,"arrow":"right"},{"id":14,"answer":"MOSKAU","clue":"Москва","vocabRef":"Москва — Moskau","row":3,"col":12,"dir":"down","clueRow":2,"clueCol":12,"arrow":"down"},{"id":27,"answer":"RUSSISCH","clue":"русский","vocabRef":"русский — russisch, Russe","row":5,"col":9,"dir":"across","clueRow":5,"clueCol":8,"arrow":"right"},{"id":13,"answer":"THEATER","clue":"театр","vocabRef":"театр — Theater","row":4,"col":16,"dir":"down","clueRow":3,"clueCol":16,"arrow":"down"},{"id":30,"answer":"DU","clue":"ты","vocabRef":"ты — du","row":4,"col":10,"dir":"down","clueRow":3,"clueCol":10,"arrow":"down"},{"id":4,"answer":"DORT","clue":"там","vocabRef":"там — da, dort","row":1,"col":5,"dir":"down","clueRow":0,"clueCol":5,"arrow":"down"},{"id":3,"answer":"WER","clue":"кто","vocabRef":"кто — wer","row":10,"col":14,"dir":"across","clueRow":10,"clueCol":13,"arrow":"right"},{"id":7,"answer":"ROMAN","clue":"роман","vocabRef":"роман — Roman","row":14,"col":5,"dir":"down","clueRow":13,"clueCol":5,"arrow":"down"},{"id":18,"answer":"NICHT","clue":"не","vocabRef":"не — nicht","row":4,"col":1,"dir":"across","clueRow":4,"clueCol":0,"arrow":"right"},{"id":23,"answer":"KINO","clue":"кино","vocabRef":"кино — Kino, Film","row":2,"col":1,"dir":"down","clueRow":1,"clueCol":1,"arrow":"down"},{"id":11,"answer":"NUMMER","clue":"номер","vocabRef":"номер — Nummer","row":16,"col":2,"dir":"across","clueRow":16,"clueCol":1,"arrow":"right"},{"id":24,"answer":"FENSTER","clue":"окно","vocabRef":"окно — Fenster","row":18,"col":3,"dir":"across","clueRow":18,"clueCol":2,"arrow":"right"},{"id":29,"answer":"ICH","clue":"я","vocabRef":"я — ich","row":3,"col":3,"dir":"down","clueRow":2,"clueCol":3,"arrow":"down"},{"id":26,"answer":"IHR","clue":"вы","vocabRef":"вы; Вы — ihr; Sie","row":16,"col":9,"dir":"down","clueRow":15,"clueCol":9,"arrow":"down"},{"id":16,"answer":"HIER","clue":"тут","vocabRef":"тут — da, hier","row":17,"col":9,"dir":"across","clueRow":17,"clueCol":8,"arrow":"right"},{"id":20,"answer":"NAME","clue":"имя","vocabRef":"имя — Name, Vorname","row":14,"col":11,"dir":"down","clueRow":13,"clueCol":11,"arrow":"down"},{"id":21,"answer":"HAMSTER","clue":"хомяк","vocabRef":"хомяк — Hamster","row":15,"col":10,"dir":"across","clueRow":15,"clueCol":9,"arrow":"right"},{"id":17,"answer":"NEIN","clue":"нет","vocabRef":"нет — nein","row":14,"col":15,"dir":"down","clueRow":13,"clueCol":15,"arrow":"down"}]},"de-ru":{"mode":"de-ru","title":"Deutsch → Russisch","subtitle":"Lies den deutschen Hinweis und trage das russische Wort (Kyrillisch) ein.","answerLang":"ru","rows":17,"cols":15,"solutionWord":{"word":"РОССИЯ","meaningHint":"Übertrage die markierten Buchstaben 1–6 (kyrillisch)","cells":[{"index":1,"letter":"Р","row":12,"col":9},{"index":2,"letter":"О","row":2,"col":6},{"index":3,"letter":"С","row":6,"col":14},{"index":4,"letter":"С","row":16,"col":5},{"index":5,"letter":"И","row":14,"col":13},{"index":6,"letter":"Я","row":7,"col":6}]},"words":[{"id":8,"answer":"САМОВАР","clue":"Samowar","vocabRef":"Samowar — самовар","row":12,"col":3,"dir":"across","clueRow":12,"clueCol":2,"arrow":"right"},{"id":25,"answer":"МЫ","clue":"wir","vocabRef":"wir — мы","row":12,"col":5,"dir":"down","clueRow":11,"clueCol":5,"arrow":"down"},{"id":26,"answer":"ВЫ","clue":"ihr; Sie","vocabRef":"ihr; Sie — вы; Вы","row":12,"col":7,"dir":"down","clueRow":11,"clueCol":7,"arrow":"down"},{"id":3,"answer":"КТО","clue":"wer","vocabRef":"wer — кто","row":10,"col":6,"dir":"down","clueRow":9,"clueCol":6,"arrow":"down"},{"id":23,"answer":"КИНО","clue":"Kino, Film","vocabRef":"Kino, Film — кино","row":10,"col":6,"dir":"across","clueRow":10,"clueCol":5,"arrow":"right"},{"id":1,"answer":"МАМА","clue":"Mama, Mutti","vocabRef":"Mama, Mutti — мама","row":9,"col":4,"dir":"down","clueRow":8,"clueCol":4,"arrow":"down"},{"id":24,"answer":"ОКНО","clue":"Fenster","vocabRef":"Fenster — окно","row":7,"col":9,"dir":"down","clueRow":6,"clueCol":9,"arrow":"down"},{"id":32,"answer":"ОНА","clue":"sie (Sg.)","vocabRef":"sie (Sg.) — она","row":10,"col":2,"dir":"across","clueRow":10,"clueCol":1,"arrow":"right"},{"id":33,"answer":"ОНО","clue":"es","vocabRef":"es — оно","row":8,"col":2,"dir":"down","clueRow":7,"clueCol":2,"arrow":"down"},{"id":35,"answer":"ЯСНО","clue":"klar","vocabRef":"klar — ясно","row":7,"col":6,"dir":"across","clueRow":7,"clueCol":5,"arrow":"right"},{"id":7,"answer":"РОМАН","clue":"Roman","vocabRef":"Roman — роман","row":12,"col":9,"dir":"down","clueRow":11,"clueCol":9,"arrow":"down"},{"id":13,"answer":"ТЕАТР","clue":"Theater","vocabRef":"Theater — театр","row":15,"col":7,"dir":"across","clueRow":15,"clueCol":6,"arrow":"right"},{"id":10,"answer":"МЕТРО","clue":"Metro, U-Bahn","vocabRef":"Metro, U-Bahn — метро","row":12,"col":11,"dir":"down","clueRow":11,"clueCol":11,"arrow":"down"},{"id":11,"answer":"НОМЕР","clue":"Nummer","vocabRef":"Nummer — номер","row":9,"col":9,"dir":"across","clueRow":9,"clueCol":8,"arrow":"right"},{"id":21,"answer":"ХОМЯК","clue":"Hamster","vocabRef":"Hamster — хомяк","row":4,"col":6,"dir":"down","clueRow":3,"clueCol":6,"arrow":"down"},{"id":9,"answer":"СУМКА","clue":"Tasche","vocabRef":"Tasche, Handtasche — сумка","row":12,"col":3,"dir":"down","clueRow":11,"clueCol":3,"arrow":"down"},{"id":19,"answer":"ТАКСИ","clue":"Taxi","vocabRef":"Taxi — такси","row":16,"col":2,"dir":"across","clueRow":16,"clueCol":1,"arrow":"right"},{"id":14,"answer":"МОСКВА","clue":"Moskau","vocabRef":"Moskau — Москва","row":5,"col":5,"dir":"across","clueRow":5,"clueCol":4,"arrow":"right"},{"id":2,"answer":"КАКАО","clue":"Kakao","vocabRef":"Kakao — какао","row":2,"col":10,"dir":"down","clueRow":1,"clueCol":10,"arrow":"down"},{"id":12,"answer":"КОНТАКТ","clue":"Kontakt","vocabRef":"Kontakt, Verbindung — контакт","row":2,"col":5,"dir":"across","clueRow":2,"clueCol":4,"arrow":"right"},{"id":27,"answer":"РУССКИЙ","clue":"russisch","vocabRef":"russisch, Russe — русский","row":9,"col":13,"dir":"down","clueRow":8,"clueCol":13,"arrow":"down"},{"id":6,"answer":"КОТ","clue":"Kater","vocabRef":"Kater — кот","row":4,"col":10,"dir":"across","clueRow":4,"clueCol":9,"arrow":"right"},{"id":30,"answer":"ТЫ","clue":"du","vocabRef":"du — ты","row":2,"col":8,"dir":"down","clueRow":1,"clueCol":8,"arrow":"down"},{"id":28,"answer":"ЭТО","clue":"das ist","vocabRef":"das ist, sind — это","row":3,"col":12,"dir":"down","clueRow":2,"clueCol":12,"arrow":"down"},{"id":20,"answer":"ИМЯ","clue":"Name","vocabRef":"Name, Vorname — имя","row":8,"col":11,"dir":"down","clueRow":7,"clueCol":11,"arrow":"down"},{"id":31,"answer":"ОН","clue":"er","vocabRef":"er — он","row":8,"col":2,"dir":"across","clueRow":8,"clueCol":1,"arrow":"right"},{"id":4,"answer":"ТАМ","clue":"da, dort","vocabRef":"da, dort — там","row":14,"col":1,"dir":"across","clueRow":14,"clueCol":0,"arrow":"right"},{"id":16,"answer":"ТУТ","clue":"da, hier","vocabRef":"da, hier — тут","row":12,"col":1,"dir":"down","clueRow":11,"clueCol":1,"arrow":"down"},{"id":34,"answer":"ОНИ","clue":"sie (Pl.)","vocabRef":"sie (Pl.) — они","row":5,"col":12,"dir":"across","clueRow":5,"clueCol":11,"arrow":"right"},{"id":22,"answer":"ТЕННИС","clue":"Tennis","vocabRef":"Tennis, Tennisspiel — теннис","row":1,"col":14,"dir":"down","clueRow":0,"clueCol":14,"arrow":"down"},{"id":15,"answer":"РЕСТОРАН","clue":"Restaurant","vocabRef":"Restaurant — ресторан","row":1,"col":3,"dir":"down","clueRow":0,"clueCol":3,"arrow":"down"},{"id":17,"answer":"НЕТ","clue":"nein","vocabRef":"nein — нет","row":1,"col":12,"dir":"across","clueRow":1,"clueCol":11,"arrow":"right"},{"id":18,"answer":"НЕ","clue":"nicht","vocabRef":"nicht — не","row":2,"col":2,"dir":"across","clueRow":2,"clueCol":1,"arrow":"right"}]}};
+    const VOCABULARY = [{"id":1,"ru":"мама","de":"Mama, Mutti","ruAnswer":"МАМА","ruClue":"Mama, Mutti","deAnswer":"MAMA","deClue":"мама"},{"id":2,"ru":"какао","de":"Kakao","ruAnswer":"КАКАО","ruClue":"Kakao","deAnswer":"KAKAO","deClue":"какао"},{"id":3,"ru":"кто","de":"wer","ruAnswer":"КТО","ruClue":"wer","deAnswer":"WER","deClue":"кто"},{"id":4,"ru":"там","de":"da, dort","ruAnswer":"ТАМ","ruClue":"da, dort","deAnswer":"DORT","deClue":"там"},{"id":5,"ru":"а","de":"aber, und","deAnswer":"ABER","deClue":"а"},{"id":6,"ru":"кот","de":"Kater","ruAnswer":"КОТ","ruClue":"Kater","deAnswer":"KATER","deClue":"кот"},{"id":7,"ru":"роман","de":"Roman","ruAnswer":"РОМАН","ruClue":"Roman","deAnswer":"ROMAN","deClue":"роман"},{"id":8,"ru":"самовар","de":"Samowar","ruAnswer":"САМОВАР","ruClue":"Samowar","deAnswer":"SAMOWAR","deClue":"самовар"},{"id":9,"ru":"сумка","de":"Tasche, Handtasche","ruAnswer":"СУМКА","ruClue":"Tasche","deAnswer":"TASCHE","deClue":"сумка"},{"id":10,"ru":"метро","de":"Metro, U-Bahn","ruAnswer":"МЕТРО","ruClue":"Metro, U-Bahn","deAnswer":"METRO","deClue":"метро"},{"id":11,"ru":"номер","de":"Nummer","ruAnswer":"НОМЕР","ruClue":"Nummer","deAnswer":"NUMMER","deClue":"номер"},{"id":12,"ru":"контакт","de":"Kontakt, Verbindung","ruAnswer":"КОНТАКТ","ruClue":"Kontakt","deAnswer":"KONTAKT","deClue":"контакт"},{"id":13,"ru":"театр","de":"Theater","ruAnswer":"ТЕАТР","ruClue":"Theater","deAnswer":"THEATER","deClue":"театр"},{"id":14,"ru":"Москва","de":"Moskau","ruAnswer":"МОСКВА","ruClue":"Moskau","deAnswer":"MOSKAU","deClue":"Москва"},{"id":15,"ru":"ресторан","de":"Restaurant","ruAnswer":"РЕСТОРАН","ruClue":"Restaurant","deAnswer":"RESTAURANT","deClue":"ресторан"},{"id":16,"ru":"тут","de":"da, hier","ruAnswer":"ТУТ","ruClue":"da, hier","deAnswer":"HIER","deClue":"тут"},{"id":17,"ru":"нет","de":"nein","ruAnswer":"НЕТ","ruClue":"nein","deAnswer":"NEIN","deClue":"нет"},{"id":18,"ru":"не","de":"nicht","ruAnswer":"НЕ","ruClue":"nicht","deAnswer":"NICHT","deClue":"не"},{"id":19,"ru":"такси","de":"Taxi","ruAnswer":"ТАКСИ","ruClue":"Taxi","deAnswer":"TAXI","deClue":"такси"},{"id":20,"ru":"имя","de":"Name, Vorname","ruAnswer":"ИМЯ","ruClue":"Name","deAnswer":"NAME","deClue":"имя"},{"id":21,"ru":"хомяк","de":"Hamster","ruAnswer":"ХОМЯК","ruClue":"Hamster","deAnswer":"HAMSTER","deClue":"хомяк"},{"id":22,"ru":"теннис","de":"Tennis, Tennisspiel","ruAnswer":"ТЕННИС","ruClue":"Tennis","deAnswer":"TENNIS","deClue":"теннис"},{"id":23,"ru":"кино","de":"Kino, Film","ruAnswer":"КИНО","ruClue":"Kino, Film","deAnswer":"KINO","deClue":"кино"},{"id":24,"ru":"окно","de":"Fenster","ruAnswer":"ОКНО","ruClue":"Fenster","deAnswer":"FENSTER","deClue":"окно"},{"id":25,"ru":"мы","de":"wir","ruAnswer":"МЫ","ruClue":"wir","deAnswer":"WIR","deClue":"мы"},{"id":26,"ru":"вы; Вы","de":"ihr; Sie","ruAnswer":"ВЫ","ruClue":"ihr; Sie","deAnswer":"IHR","deClue":"вы"},{"id":27,"ru":"русский","de":"russisch, Russe","ruAnswer":"РУССКИЙ","ruClue":"russisch","deAnswer":"RUSSISCH","deClue":"русский"},{"id":28,"ru":"это","de":"das ist, sind","ruAnswer":"ЭТО","ruClue":"das ist"},{"id":29,"ru":"я","de":"ich","deAnswer":"ICH","deClue":"я"},{"id":30,"ru":"ты","de":"du","ruAnswer":"ТЫ","ruClue":"du","deAnswer":"DU","deClue":"ты"},{"id":31,"ru":"он","de":"er","ruAnswer":"ОН","ruClue":"er","deAnswer":"ER","deClue":"он"},{"id":32,"ru":"она","de":"sie (Sg.)","ruAnswer":"ОНА","ruClue":"sie (Sg.)","deAnswer":"SIE","deClue":"она (Sg.)"},{"id":33,"ru":"оно","de":"es","ruAnswer":"ОНО","ruClue":"es","deAnswer":"ES","deClue":"оно"},{"id":34,"ru":"они","de":"sie (Pl.)","ruAnswer":"ОНИ","ruClue":"sie (Pl.)"},{"id":35,"ru":"ясно","de":"klar","ruAnswer":"ЯСНО","ruClue":"klar","deAnswer":"KLAR","deClue":"ясно"},{"id":36,"ru":"и","de":"und","deAnswer":"UND","deClue":"и"}];
+    const CLUE_DISPLAY_LINES = {"ресторан":["ресто-","ран"],"самовар":["само-","вар"],"контакт":["кон-","такт"],"русский":["рус-","ский"],"теннис":["тен-","нис"],"Москва":["Мос-","ква"],"она (Sg.)":["она","(Sg.)"],"какао":["ка-","као"],"театр":["те-","атр"],"хомяк":["хо-","мяк"],"сумка":["сум-","ка"],"метро":["мет-","ро"],"такси":["так-","си"],"роман":["ро-","ман"],"номер":["но-","мер"],"окно":["ок-","но"],"мама":["мама"],"кино":["кино"],"ясно":["ясно"],"Restaurant":["Restau-","rant"],"Samowar":["Samo-","war"],"Kontakt":["Kon-","takt"],"Theater":["Thea-","ter"],"Fenster":["Fens-","ter"],"Hamster":["Hams-","ter"],"russisch":["rus-","sisch"],"Nummer":["Num-","mer"],"Tasche":["Ta-","sche"],"Moskau":["Mos-","kau"],"Tennis":["Ten-","nis"],"Mama, Mutti":["Mama,","Mutti"],"Metro, U-Bahn":["Metro,","U-Bahn"],"Kino, Film":["Kino,","Film"],"da, dort":["da,","dort"],"da, hier":["da,","hier"],"ihr; Sie":["ihr;","Sie"],"sie (Sg.)":["sie","(Sg.)"],"sie (Pl.)":["sie","(Pl.)"],"das ist":["das","ist"]};
+
+    const DE_ROWS = [
+      ['Q','W','E','R','T','Z','U','I','O','P'],
+      ['A','S','D','F','G','H','J','K','L'],
+      ['Y','X','C','V','B','N','M']
+    ];
+    const RU_ROWS = [
+      ['Й','Ц','У','К','Е','Н','Г','Ш','Щ','З','Х'],
+      ['Ф','Ы','В','А','П','Р','О','Л','Д','Ж','Э'],
+      ['Я','Ч','С','М','И','Т','Ь','Б','Ю']
+    ];
+
+    const state = {
+      tab: 'ru-de',
+      solutionTab: 'ru-de',
+      entries: {
+        'ru-de': loadStore('ru-de'),
+        'de-ru': loadStore('de-ru')
+      },
+      activeCell: null,
+      activeWordId: null,
+      checked: false,
+      reveal: false,
+      showKb: true,
+      sound: true,
+      cellSize: window.innerWidth < 480 ? 36 : (window.innerWidth < 900 ? 40 : 44),
+      confirmReset: false,
+      vocabQuery: '',
+      vocabMask: 'none',
+      vocabRevealed: {},
+      celebrated: { 'ru-de': false, 'de-ru': false }
+    };
+
+    function loadStore(mode) {
+      try { const raw = localStorage.getItem('privet_gh_sr_v2_' + mode); return raw ? (JSON.parse(raw) || {}) : {}; } catch { return {}; }
+    }
+    function saveStore(mode) {
+      try { localStorage.setItem('privet_gh_sr_v2_' + mode, JSON.stringify(state.entries[mode])); } catch {}
+    }
+
+    const cKey = (r, c) => r + ',' + c;
+    function getClueLines(clue, isDouble) {
+      const m = CLUE_DISPLAY_LINES[clue];
+      if (m) {
+        if (isDouble && clue.length <= 5 && !clue.includes(' ')) return [clue];
+        return m;
+      }
+      return [clue];
+    }
+
+    function buildMatrix(puzzle) {
+      const letters = new Map();
+      const clues = new Map();
+      const solMap = new Map();
+      for (const sc of puzzle.solutionWord.cells) solMap.set(cKey(sc.row, sc.col), sc.index);
+      for (const w of puzzle.words) {
+        const ck = cKey(w.clueRow, w.clueCol);
+        const list = clues.get(ck) || [];
+        list.push(w);
+        list.sort((a, b) => a.arrow === b.arrow ? 0 : (a.arrow === 'right' ? -1 : 1));
+        clues.set(ck, list);
+        for (let i = 0; i < w.answer.length; i++) {
+          const r = w.row + (w.dir === 'down' ? i : 0);
+          const c = w.col + (w.dir === 'across' ? i : 0);
+          const lk = cKey(r, c);
+          if (letters.has(lk)) letters.get(lk).words.push(w);
+          else letters.set(lk, { row: r, col: c, solution: w.answer[i], words: [w], solIdx: solMap.get(lk) });
+        }
+      }
+      return { rows: puzzle.rows, cols: puzzle.cols, letters, clues };
+    }
+
+    const MATRICES = { 'ru-de': buildMatrix(PUZZLES['ru-de']), 'de-ru': buildMatrix(PUZZLES['de-ru']) };
+
+    function getWordCells(w) {
+      const out = [];
+      for (let i = 0; i < w.answer.length; i++) {
+        const r = w.row + (w.dir === 'down' ? i : 0);
+        const c = w.col + (w.dir === 'across' ? i : 0);
+        out.push({ r, c, key: cKey(r, c) });
+      }
+      return out;
+    }
+
+    function isWordCorrect(w, entries) {
+      return getWordCells(w).every((cell, i) => (entries[cell.key] || '').toUpperCase() === w.answer[i]);
+    }
+
+    function getProgress(mode) {
+      const p = PUZZLES[mode], m = MATRICES[mode], e = state.entries[mode];
+      let total = 0, filled = 0, correct = 0;
+      m.letters.forEach((meta, k) => {
+        total++;
+        const v = (e[k] || '').toUpperCase();
+        if (v) { filled++; if (v === meta.solution) correct++; }
+      });
+      const solvedWords = p.words.filter(w => isWordCorrect(w, e)).length;
+      return { total, filled, correct, solvedWords, totalWords: p.words.length, complete: solvedWords === p.words.length && total > 0 && correct === total };
+    }
+
+    function sortedWords(puzzle) {
+      return [...puzzle.words].sort((a, b) => a.dir !== b.dir ? (a.dir === 'across' ? -1 : 1) : (a.row !== b.row ? a.row - b.row : a.col - b.col));
+    }
+
+    function esc(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function arrowSvg(dir, color, size) {
+      return dir === 'right'
+        ? '<svg width="'+size+'" height="'+size+'" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5 H7.5 M5.5 2.5 L8.2 5 L5.5 7.5" stroke="'+color+'" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        : '<svg width="'+size+'" height="'+size+'" viewBox="0 0 10 10" aria-hidden="true"><path d="M5 1 V7.5 M2.5 5.5 L5 8.2 L7.5 5.5" stroke="'+color+'" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    }
+
+    function clueFontPx(lines, cellSize, isDouble) {
+      const longest = Math.max(...lines.map(l => l.length), 1);
+      const maxWidth = cellSize - 10;
+      const widthBased = maxWidth / (longest * 0.62);
+      const availH = isDouble ? cellSize * 0.45 : cellSize * 0.86;
+      const heightBased = availH / (lines.length * 1.15);
+      const maxCap = isDouble ? cellSize * 0.24 : cellSize * 0.26;
+      return Math.max(6.2, Math.min(maxCap, widthBased, heightBased));
+    }
+
+    function renderSolutionStripHtml(mode, opts) {
+      const p = PUZZLES[mode];
+      const sw = p.solutionWord;
+      const e = opts.entries || {};
+      const isPrint = !!opts.print;
+      const isReveal = !!opts.reveal;
+      const isChecked = !!opts.checked;
+      const solved = sw.cells.every(sc => (e[cKey(sc.row, sc.col)] || '').toUpperCase() === sc.letter);
+
+      let html = '<div class="sol-strip ' + (isPrint ? 'print' : '') + '">';
+      const langTag = mode === 'de-ru' ? 'Russisch' : 'Deutsch'; html += '<div><div class="sol-strip-title">' + (isPrint ? 'Lösungswort (' + langTag + ')' : 'Lösungswort (' + langTag + ' · ' + sw.cells.length + ' Buchstaben)') + '</div>';
+      if (!isPrint) {
+        html += solved && !isReveal
+          ? '<div class="sol-strip-sub ok">✓ Richtig gelöst!</div>'
+          : '<div class="sol-strip-sub">' + esc(sw.meaningHint) + '</div>';
+      }
+      html += '</div><div class="sol-boxes">';
+      for (const sc of sw.cells) {
+        const raw = e[cKey(sc.row, sc.col)] || '';
+        const val = isReveal ? sc.letter : raw;
+        const ok = raw && raw.toUpperCase() === sc.letter;
+        const bad = raw && !ok;
+        let cls = 'sol-box' + (isPrint ? ' print' : '');
+        if (!isPrint) {
+          if (isReveal || (solved && ok)) cls += ' ok';
+          else if (isChecked && bad) cls += ' bad';
+          else if (isChecked && ok) cls += ' ok';
+        }
+        if (isPrint || !opts.interactive) {
+          html += '<div class="'+cls+'"><span class="n">'+sc.index+'</span><span style="margin-top:3px;">'+esc(val)+'</span></div>';
+        } else {
+          html += '<button type="button" class="'+cls+'" data-sol-jump-r="'+sc.row+'" data-sol-jump-c="'+sc.col+'"><span class="n">'+sc.index+'</span><span style="margin-top:3px;">'+esc(val)+'</span></button>';
+        }
+      }
+      html += '</div></div>';
+      return html;
+    }
+
+    function renderGridHtml(mode, opts) {
+      const puzzle = PUZZLES[mode];
+      const matrix = MATRICES[mode];
+      const entries = opts.entries || {};
+      const cellSize = opts.cellSize;
+      const isPrint = !!opts.print;
+      const isReveal = !!opts.reveal;
+      const isChecked = !!opts.checked;
+      const isTeal = mode === 'de-ru';
+      const accent = isPrint ? '#0F172A' : (isTeal ? '#0D9488' : '#2563EB');
+      const arrowSize = Math.max(7, Math.round(cellSize * 0.2));
+      const letterPx = Math.max(12, Math.round(cellSize * 0.48));
+      const solPx = Math.max(7, Math.round(cellSize * 0.2));
+      const activeWord = opts.activeWordId != null ? puzzle.words.find(w => w.id === opts.activeWordId) : null;
+      const wordSet = new Set(activeWord ? getWordCells(activeWord).map(c => c.key) : []);
+
+      let html = '<div class="sr-grid ' + (isPrint ? 'print' : '') + '" style="grid-template-columns:repeat('+matrix.cols+','+cellSize+'px);grid-template-rows:repeat('+matrix.rows+','+cellSize+'px);">';
+      for (let r = 0; r < matrix.rows; r++) {
+        for (let c = 0; c < matrix.cols; c++) {
+          const k = cKey(r, c);
+          const lmeta = matrix.letters.get(k);
+          const clist = matrix.clues.get(k);
+          if (clist && clist.length) {
+            const isDouble = clist.length === 2;
+            html += '<div class="sr-clue-cell ' + (isTeal ? 'teal' : '') + '" style="width:'+cellSize+'px;height:'+cellSize+'px;">';
+            clist.forEach((cw, idx) => {
+              const lines = getClueLines(cw.clue, isDouble);
+              const fs = clueFontPx(lines, cellSize, isDouble);
+              const pad = cw.arrow === 'right'
+                ? (isDouble ? '1px 9px 1px 2px' : '2px 8px 2px 2px')
+                : (isDouble ? '1px 2px 7px 2px' : '2px 2px 9px 2px');
+              const cls = 'sr-clue-item' + (isDouble && idx === 0 ? ' split-top' : '') + (!isPrint && cw.id === opts.activeWordId ? ' active' : '');
+              const arrow = cw.arrow === 'right'
+                ? '<span class="sr-arrow-r">' + arrowSvg('right', accent, isDouble ? Math.max(6, arrowSize - 1) : arrowSize) + '</span>'
+                : '<span class="sr-arrow-d">' + arrowSvg('down', accent, isDouble ? Math.max(6, arrowSize - 1) : arrowSize) + '</span>';
+              const body = lines.map(ln => '<span class="cl-line">'+esc(ln)+'</span>').join('');
+              if (isPrint) {
+                html += '<div class="'+cls+'" style="font-size:'+fs+'px;padding:'+pad+';">'+body+arrow+'</div>';
+              } else {
+                html += '<button type="button" class="'+cls+'" data-clue-id="'+cw.id+'" style="font-size:'+fs+'px;padding:'+pad+';">'+body+arrow+'</button>';
+              }
+            });
+            html += '</div>';
+          } else if (lmeta) {
+            const raw = entries[k] || '';
+            const val = isReveal ? lmeta.solution : raw;
+            const hasSol = lmeta.solIdx !== undefined;
+            let cls = 'sr-letter' + (isTeal ? ' teal' : '') + (hasSol ? ' sol-cell' : '');
+            let mark = '';
+            if (isReveal) { cls += ' solved-view'; }
+            else if (!isPrint) {
+              if (isChecked && raw) {
+                if (raw.toUpperCase() === lmeta.solution) { cls += ' check-ok'; mark = '<span class="sr-mark" style="color:#059669">✓</span>'; }
+                else { cls += ' check-bad'; mark = '<span class="sr-mark" style="color:#DC2626">✕</span>'; }
+              } else if (k === opts.activeCell) cls += ' selected';
+              else if (wordSet.has(k)) cls += ' in-word';
+            }
+            const numTag = hasSol ? '<span class="sr-sol-num" style="font-size:'+solPx+'px;">'+lmeta.solIdx+'</span>' : '';
+            const valSpan = '<span' + (hasSol ? ' style="margin-top:2px;line-height:1;"' : ' style="line-height:1;"') + '>' + esc(val) + '</span>';
+            if (isPrint) {
+              html += '<div class="'+cls+'" style="width:'+cellSize+'px;height:'+cellSize+'px;font-size:'+letterPx+'px;">'+numTag+valSpan+'</div>';
+            } else {
+              html += '<button type="button" class="'+cls+'" data-r="'+r+'" data-c="'+c+'" style="width:'+cellSize+'px;height:'+cellSize+'px;font-size:'+letterPx+'px;">'+numTag+valSpan+mark+'</button>';
+            }
+          } else {
+            html += '<div class="sr-empty" style="width:'+cellSize+'px;height:'+cellSize+'px;"></div>';
+          }
+        }
+      }
+      html += '</div>';
+      return html;
+    }
+
+    let audioCtx = null;
+    function beep(notes, dur, vol) {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        notes.forEach((freq, i) => {
+          const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+          o.type = i === 0 && notes.length === 1 ? 'sine' : 'triangle';
+          const t = audioCtx.currentTime + i * 0.08;
+          o.frequency.setValueAtTime(freq, t);
+          g.gain.setValueAtTime(vol, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(t); o.stop(t + dur + 0.01);
+        });
+      } catch {}
+    }
+
+    function ensureActiveWord() {
+      const p = PUZZLES[state.tab];
+      if (!p) return;
+      if (!p.words.some(w => w.id === state.activeWordId)) {
+        const first = sortedWords(p)[0];
+        state.activeWordId = first.id;
+        state.activeCell = cKey(first.row, first.col);
+      }
+    }
+
+    function selectWord(word) {
+      state.activeWordId = word.id;
+      const e = state.entries[state.tab];
+      const cells = getWordCells(word);
+      const empty = cells.find(c => !e[c.key]);
+      state.activeCell = (empty || cells[0]).key;
+      render();
+    }
+
+    function clickCell(r, c) {
+      const mode = state.tab;
+      const k = cKey(r, c);
+      const meta = MATRICES[mode].letters.get(k);
+      if (!meta) return;
+      if (state.activeCell === k && meta.words.length > 1) {
+        state.activeWordId = (meta.words.find(w => w.id !== state.activeWordId) || meta.words[0]).id;
+      } else if (!meta.words.some(w => w.id === state.activeWordId)) {
+        state.activeWordId = meta.words[0].id;
+      }
+      state.activeCell = k;
+      render();
+    }
+
+    function jumpWord(delta) {
+      const p = PUZZLES[state.tab];
+      if (!p) return;
+      const list = sortedWords(p);
+      const idx = list.findIndex(w => w.id === state.activeWordId);
+      selectWord(list[(idx + delta + list.length) % list.length]);
+    }
+
+    function isValidChar(ch, lang) {
+      return ch.length === 1 && (lang === 'de' ? /^[A-Za-zÄÖÜäöüß]$/.test(ch) : /^[А-Яа-яЁё]$/.test(ch));
+    }
+
+    function typeChar(raw) {
+      if (state.tab !== 'ru-de' && state.tab !== 'de-ru') return;
+      if (state.reveal) return;
+      const mode = state.tab, p = PUZZLES[mode];
+      if (!isValidChar(raw, p.answerLang)) return;
+      ensureActiveWord();
+      const w = p.words.find(x => x.id === state.activeWordId);
+      if (!w || !state.activeCell) return;
+      let ch = raw.toUpperCase();
+      if (ch === 'Ё') ch = 'Е';
+      const e = state.entries[mode];
+      const wasOk = isWordCorrect(w, e);
+      e[state.activeCell] = ch;
+      saveStore(mode);
+      if (!wasOk && isWordCorrect(w, e)) beep([523.25, 659.25, 783.99], 0.22, 0.05);
+      else beep([520], 0.04, 0.025);
+      const cells = getWordCells(w);
+      const pos = cells.findIndex(c => c.key === state.activeCell);
+      if (pos >= 0 && pos < cells.length - 1) state.activeCell = cells[pos + 1].key;
+      const prog = getProgress(mode);
+      if (prog.complete && !state.celebrated[mode]) {
+        state.celebrated[mode] = true;
+        beep([523.25, 659.25, 783.99, 1046.5], 0.42, 0.07);
+      }
+      render();
+    }
+
+    function backspace() {
+      if (state.tab !== 'ru-de' && state.tab !== 'de-ru') return;
+      if (state.reveal) return;
+      const mode = state.tab, p = PUZZLES[mode];
+      const w = p.words.find(x => x.id === state.activeWordId);
+      if (!w || !state.activeCell) return;
+      const e = state.entries[mode];
+      if (e[state.activeCell]) delete e[state.activeCell];
+      else {
+        const cells = getWordCells(w);
+        const pos = cells.findIndex(c => c.key === state.activeCell);
+        if (pos > 0) { state.activeCell = cells[pos - 1].key; delete e[state.activeCell]; }
+      }
+      saveStore(mode);
+      beep([420], 0.035, 0.02);
+      render();
+    }
+
+    function giveHint() {
+      if (state.reveal || (state.tab !== 'ru-de' && state.tab !== 'de-ru')) return;
+      const mode = state.tab, p = PUZZLES[mode], m = MATRICES[mode], e = state.entries[mode];
+      const w = p.words.find(x => x.id === state.activeWordId);
+      if (!w || !state.activeCell) return;
+      let target = state.activeCell, meta = m.letters.get(target);
+      if (meta && (e[target] || '').toUpperCase() === meta.solution) {
+        const bad = getWordCells(w).find((c, i) => (e[c.key] || '').toUpperCase() !== w.answer[i]);
+        if (bad) { target = bad.key; meta = m.letters.get(target); }
+      }
+      if (!meta) return;
+      state.activeCell = target; e[target] = meta.solution; saveStore(mode); beep([620], 0.05, 0.03); render();
+    }
+
+    function render() {
+      const pRu = getProgress('ru-de'), pDe = getProgress('de-ru');
+      document.getElementById('hero-meta').innerHTML =
+        'Interaktives Schwedenrätsel<span class="sep">·</span><span class="mono">RU → DE ' + pRu.solvedWords + '/' + pRu.totalWords +
+        '</span><span class="sep">·</span><span class="mono">DE → RU ' + pDe.solvedWords + '/' + pDe.totalWords + '</span>';
+
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.classList.remove('active-blue', 'active-teal');
+        if (btn.dataset.tab === state.tab) btn.classList.add(state.tab === 'de-ru' ? 'active-teal' : 'active-blue');
+      });
+
+      const root = document.getElementById('view-root');
+      if (state.tab === 'vocab') {
+        const q = state.vocabQuery.trim().toLowerCase();
+        const items = q ? VOCABULARY.filter(v => v.ru.toLowerCase().includes(q) || v.de.toLowerCase().includes(q) || String(v.id) === q) : VOCABULARY;
+        root.innerHTML = '<div style="max-width:960px;margin:0 auto;">' +
+          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">' +
+          '<input id="vocab-search" class="search-input" type="search" placeholder="Vokabel suchen..." value="'+esc(state.vocabQuery)+'" />' +
+          '<div class="segmented">' +
+          ['none:Alle zeigen','de:DE verdecken','ru:RU verdecken'].map(s => {
+            const [val,lbl] = s.split(':');
+            return '<button type="button" data-mask="'+val+'" class="'+(state.vocabMask===val?'active':'')+'">'+lbl+'</button>';
+          }).join('') +
+          '</div></div>' +
+          '<p style="font-size:12px;color:#475569;margin:0 0 12px;">Alle 36 Vokabeln · RU → DE: 34 Begriffe · DE → RU: 33 Begriffe</p>' +
+          '<div class="panel-card" style="padding:0;overflow:hidden;"><div style="overflow-x:auto;"><table class="vocab-table"><thead><tr><th style="width:52px;text-align:right;">Nr.</th><th>Russisch</th><th>Deutsch</th></tr></thead><tbody>' +
+          items.map(v => {
+            const ruH = state.vocabMask === 'ru' && !state.vocabRevealed[v.id];
+            const deH = state.vocabMask === 'de' && !state.vocabRevealed[v.id];
+            return '<tr><td class="mono" style="text-align:right;color:#64748B;font-size:12px;">'+v.id+'</td>' +
+              '<td style="font-family:var(--font-display);font-weight:500;">' + (ruH ? '<button type="button" class="reveal-btn" data-rev="'+v.id+'">Aufdecken</button>' : esc(v.ru)) + '</td>' +
+              '<td>' + (deH ? '<button type="button" class="reveal-btn" data-rev="'+v.id+'">Aufdecken</button>' : esc(v.de)) + '</td></tr>';
+          }).join('') +
+          '</tbody></table></div></div></div>';
+        const sInput = document.getElementById('vocab-search');
+        sInput.oninput = (ev) => { state.vocabQuery = ev.target.value; render(); const el = document.getElementById('vocab-search'); el.focus(); el.setSelectionRange(el.value.length, el.value.length); };
+        root.querySelectorAll('[data-mask]').forEach(b => b.onclick = () => { state.vocabMask = b.dataset.mask; state.vocabRevealed = {}; render(); });
+        root.querySelectorAll('[data-rev]').forEach(b => b.onclick = () => { state.vocabRevealed[b.dataset.rev] = true; render(); });
+        return;
+      }
+
+      if (state.tab === 'solutions') {
+        const m = state.solutionTab, p = PUZZLES[m];
+        const sorted = [...p.words].sort((a,b) => a.clue.localeCompare(b.clue, 'de'));
+        root.innerHTML = '<div style="margin-bottom:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;align-items:center;">' +
+          '<div class="segmented">' +
+          '<button type="button" data-sol="ru-de" class="'+(m==='ru-de'?'active':'')+'">Lösung RU → DE (Deutsch · 34)</button>' +
+          '<button type="button" data-sol="de-ru" class="'+(m==='de-ru'?'active':'')+'">Lösung DE → RU (Russisch · 33)</button>' +
+          '</div></div>' +
+          '<div class="panel-card" style="margin-bottom:16px;"><h2 style="margin:0 0 4px;font-family:var(--font-display);font-size:18px;">Lösungsblatt: '+esc(p.title)+'</h2>' +
+          '<p style="margin:0 0 14px;font-size:12px;color:#64748B;">'+p.words.length+' Wörter · Lösungswort: <strong>'+esc(p.solutionWord.word)+'</strong></p>' +
+          '<div class="grid-scroll">' + renderGridHtml(m, { cellSize: m==='ru-de'?40:42, reveal: true }) + '</div>' +
+          renderSolutionStripHtml(m, { reveal: true }) +
+          '</div>' +
+          '<div class="panel-card"><h3 style="margin:0 0 12px;font-size:14px;">Alphabetische Übersicht</h3><div class="sol-grid-list">' +
+          sorted.map(w => '<div class="sol-row"><span style="color:#475569;">'+esc(w.clue)+'</span><strong style="font-family:var(--font-display);">'+esc(w.answer)+'</strong></div>').join('') +
+          '</div></div>';
+        root.querySelectorAll('[data-sol]').forEach(b => b.onclick = () => { state.solutionTab = b.dataset.sol; render(); });
+        return;
+      }
+
+      ensureActiveWord();
+      const mode = state.tab, isTeal = mode === 'de-ru', p = PUZZLES[mode], e = state.entries[mode], prog = getProgress(mode);
+      const pct = prog.total ? Math.round(((state.checked ? prog.correct : prog.filled) / prog.total) * 100) : 0;
+      const list = sortedWords(p), aw = p.words.find(w => w.id === state.activeWordId) || list[0];
+      const rows = mode === 'ru-de' ? DE_ROWS : RU_ROWS;
+
+      let html = '';
+      if (prog.complete && !state.reveal) {
+        html += '<div class="victory show"><div><h3>Hervorragend! Alle '+prog.totalWords+' Wörter richtig gelöst!</h3><p>Lösungswort: <strong>'+esc(p.solutionWord.word)+'</strong> · Probiere jetzt die andere Richtung oder drucke dein Ergebnis.</p></div>' +
+          '<button type="button" id="switch-other-btn">'+(mode==='ru-de'?'Zu DE → RU wechseln':'Zu RU → DE wechseln')+'</button></div>';
+      }
+
+      html += '<div class="toolbar"><div class="toolbar-group">' +
+        '<button type="button" class="tool-btn '+(state.checked?'active-check':'')+'" id="btn-check">'+(state.checked?'✓ Prüfung aktiv':'✓ Prüfen')+'</button>' +
+        '<button type="button" class="tool-btn hint" id="btn-hint" '+(state.reveal?'disabled':'')+'>Hinweis</button>' +
+        '<button type="button" class="tool-btn '+(state.reveal?'active-solve':'')+'" id="btn-solve">'+(state.reveal?'Lösung aus':'Lösung')+'</button>' +
+        '<button type="button" class="tool-btn '+(state.confirmReset?'danger':'')+'" id="btn-reset">'+(state.confirmReset?'Wirklich löschen?':'Neu')+'</button>' +
+        '</div><div class="toolbar-group">' +
+        '<button type="button" class="icon-btn" id="btn-zout" title="Verkleinern">−</button>' +
+        '<button type="button" class="icon-btn" id="btn-zin" title="Vergrößern">+</button>' +
+        '<button type="button" class="icon-btn '+(state.showKb?'on':'')+'" id="btn-kb" title="Tastatur">⌨</button>' +
+        '<button type="button" class="icon-btn" id="btn-sound" title="Ton">'+(state.sound?'🔊':'🔇')+'</button>' +
+        '</div></div>';
+
+      html += '<div class="progress-row"><div class="progress-track"><div class="progress-fill" style="width:'+pct+'%;background:'+(isTeal?'var(--teal)':'var(--blue)')+';"></div></div>' +
+        '<span class="progress-label mono">'+prog.solvedWords+'/'+prog.totalWords+' Wörter · '+pct+'%</span></div>';
+
+      html += '<div class="clue-bar '+(isTeal?'teal':'')+'">' +
+        '<button type="button" class="clue-bar-nav" id="clue-prev" aria-label="Vorheriges Wort">‹</button>' +
+        '<div class="clue-bar-center"><div class="clue-bar-meta">'+(aw.dir==='across'?'→ Waagerecht':'↓ Senkrecht')+' · <span class="mono">'+aw.answer.length+' Buchstaben</span></div>' +
+        '<p class="clue-bar-word">'+esc(aw.clue)+'</p></div>' +
+        '<button type="button" class="clue-bar-nav" id="clue-next" aria-label="Nächstes Wort">›</button></div>';
+
+      html += '<div class="play-layout"><div><div class="stage-card"><div class="grid-scroll">' +
+        renderGridHtml(mode, { entries: e, cellSize: state.cellSize, activeCell: state.activeCell, activeWordId: aw.id, checked: state.checked, reveal: state.reveal }) +
+        '</div></div>' +
+        renderSolutionStripHtml(mode, { entries: e, checked: state.checked, reveal: state.reveal, interactive: true });
+
+      if (state.showKb) {
+        html += '<div class="kb">' + rows.map((row, ri) =>
+          '<div class="kb-row">' + row.map(ch => '<button type="button" class="kb-key" data-k="'+ch+'">'+ch+'</button>').join('') +
+          (ri === rows.length - 1
+            ? '<button type="button" class="kb-key special" id="kb-bs">⌫</button><button type="button" class="kb-key special '+(isTeal?'next-teal':'next-blue')+'" id="kb-next">Weiter</button>'
+            : '') +
+          '</div>'
+        ).join('') + '</div>';
+      }
+
+      html += '</div><aside class="side-card"><h2><span>Begriffe ('+p.words.length+')</span><span class="mono" style="font-size:12px;color:#64748B;">'+prog.solvedWords+'/'+p.words.length+'</span></h2><div class="word-list">' +
+        list.map(w => {
+          const ok = isWordCorrect(w, e);
+          const act = w.id === aw.id;
+          const cls = 'word-item' + (act ? (isTeal ? ' active-teal' : ' active-blue') : (ok ? ' done' : ''));
+          return '<button type="button" class="'+cls+'" data-jump="'+w.id+'"><span class="txt">'+(w.dir==='across'?'→ ':'↓ ')+esc(w.clue)+'</span><span class="mono" style="font-size:11px;">'+(ok?'✓ ':'')+w.answer.length+'</span></button>';
+        }).join('') +
+        '</div></aside></div>';
+
+      root.innerHTML = html;
+
+      document.getElementById('btn-check').onclick = () => { state.checked = !state.checked; render(); };
+      document.getElementById('btn-hint').onclick = giveHint;
+      document.getElementById('btn-solve').onclick = () => { state.reveal = !state.reveal; render(); };
+      document.getElementById('btn-reset').onclick = () => {
+        if (!state.confirmReset) { state.confirmReset = true; render(); setTimeout(() => { state.confirmReset = false; render(); }, 3500); return; }
+        state.entries[mode] = {}; saveStore(mode); state.checked = false; state.reveal = false; state.confirmReset = false; state.celebrated[mode] = false; render();
+      };
+      document.getElementById('btn-zout').onclick = () => { state.cellSize = Math.max(30, state.cellSize - 4); render(); };
+      document.getElementById('btn-zin').onclick = () => { state.cellSize = Math.min(54, state.cellSize + 4); render(); };
+      document.getElementById('btn-kb').onclick = () => { state.showKb = !state.showKb; render(); };
+      document.getElementById('btn-sound').onclick = () => { state.sound = !state.sound; render(); };
+      document.getElementById('clue-prev').onclick = () => jumpWord(-1);
+      document.getElementById('clue-next').onclick = () => jumpWord(1);
+      const swBtn = document.getElementById('switch-other-btn');
+      if (swBtn) swBtn.onclick = () => { state.tab = mode === 'ru-de' ? 'de-ru' : 'ru-de'; state.checked = false; state.reveal = false; render(); };
+
+      root.querySelectorAll('[data-clue-id]').forEach(b => b.onclick = () => {
+        const w = p.words.find(x => x.id === Number(b.dataset.clueId));
+        if (w) selectWord(w);
+      });
+      root.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => {
+        const w = p.words.find(x => x.id === Number(b.dataset.jump));
+        if (w) selectWord(w);
+      });
+      root.querySelectorAll('[data-sol-jump-r]').forEach(b => b.onclick = () => clickCell(Number(b.dataset.solJumpR), Number(b.dataset.solJumpC)));
+      root.querySelectorAll('.sr-letter').forEach(b => b.onclick = () => clickCell(Number(b.dataset.r), Number(b.dataset.c)));
+      root.querySelectorAll('[data-k]').forEach(b => b.onpointerdown = (ev) => { ev.preventDefault(); typeChar(b.dataset.k); });
+      const bs = document.getElementById('kb-bs');
+      if (bs) bs.onpointerdown = (ev) => { ev.preventDefault(); backspace(); };
+      const nx = document.getElementById('kb-next');
+      if (nx) nx.onpointerdown = (ev) => { ev.preventDefault(); jumpWord(1); };
+    }
+
+    function printPageHtml(mode, solved) {
+      const p = PUZZLES[mode];
+      const cs = mode === 'ru-de' ? 34 : 38;
+      return '<div class="print-page">' +
+        '<div class="print-head"><div><h2>'+esc(VOCAB_TITLE)+'</h2><small>Schwedenrätsel · '+esc(p.title)+(solved?' · LÖSUNG':'')+' · '+p.words.length+' Vokabeln</small></div>' +
+        (solved ? '<strong style="border:1px solid #0F172A;padding:2px 8px;font-size:11px;border-radius:3px;">Lösungsblatt</strong>' : '<div style="font-size:11px;">Name: ____________________ &nbsp; Datum: ___________</div>') +
+        '</div>' +
+        (solved ? '' : '<p style="font-size:10.5px;color:#334155;margin:0 0 8px;">'+(mode==='ru-de'?'Lies die russischen Wörter in den grauen Feldern, schreibe die deutsche Übersetzung in Pfeilrichtung in die weißen Kästchen und trage die markierten Buchstaben (1–8) unten ins Lösungswort ein.':'Lies die deutschen Wörter in den grauen Feldern, schreibe die russische Übersetzung (kyrillisch) in Pfeilrichtung in die weißen Kästchen und trage die markierten Buchstaben (1–6) unten ins Lösungswort ein.')+'</p>') +
+        '<div style="text-align:center;margin:4px 0;">'+renderGridHtml(mode, { cellSize: cs, print: true, reveal: solved })+'</div>' +
+        renderSolutionStripHtml(mode, { print: true, reveal: solved }) +
+        '<div class="print-foot"><span>'+esc(VOCAB_TITLE)+'</span><span>'+(solved?'Lösungswort: '+esc(p.solutionWord.word):'Arbeitsblatt')+' · '+esc(p.title)+'</span></div></div>';
+    }
+
+    function printVocabHtml() {
+      const tableFor = (arr) => '<table><thead><tr><th style="width:28px;text-align:right;">Nr.</th><th>Russisch</th><th>Deutsch</th></tr></thead><tbody>' +
+        arr.map(v => '<tr><td style="text-align:right;font-family:var(--font-mono);font-size:10px;color:#475569;">'+v.id+'</td><td><strong>'+esc(v.ru)+'</strong></td><td>'+esc(v.de)+'</td></tr>').join('') +
+        '</tbody></table>';
+      return '<div class="print-page"><div class="print-head"><div><h2>Vokabelliste · '+esc(VOCAB_TITLE)+'</h2><small>Vollständige Übersicht (36 Vokabeln)</small></div></div>' +
+        '<div class="print-vocab-grid">' + tableFor(VOCABULARY.slice(0,18)) + tableFor(VOCABULARY.slice(18)) + '</div></div>';
+    }
+
+    function doPrint(scope) {
+      const mode = state.tab === 'solutions' ? state.solutionTab : (state.tab === 'de-ru' ? 'de-ru' : 'ru-de');
+      const pr = document.getElementById('print-root');
+      let out = '';
+      if (scope === 'current-blank') out = printPageHtml(mode, false);
+      else if (scope === 'current-solved') out = printPageHtml(mode, true);
+      else if (scope === 'both-blank') out = printPageHtml('ru-de', false) + printPageHtml('de-ru', false);
+      else if (scope === 'both-solved') out = printPageHtml('ru-de', true) + printPageHtml('de-ru', true);
+      else out = printPageHtml('ru-de', false) + printPageHtml('de-ru', false) + printPageHtml('ru-de', true) + printPageHtml('de-ru', true) + printVocabHtml();
+      pr.innerHTML = out;
+      document.getElementById('print-modal').classList.remove('open');
+      setTimeout(() => window.print(), 100);
+    }
+
+    document.querySelectorAll('[data-tab]').forEach(btn => btn.onclick = () => {
+      state.tab = btn.dataset.tab;
+      state.checked = false; state.reveal = false; state.confirmReset = false;
+      if (state.tab === 'ru-de' || state.tab === 'de-ru') {
+        state.solutionTab = state.tab;
+        const first = sortedWords(PUZZLES[state.tab])[0];
+        state.activeWordId = first.id; state.activeCell = cKey(first.row, first.col);
+      }
+      render();
+    });
+    document.getElementById('brand-link').onclick = (e) => { e.preventDefault(); state.tab = 'ru-de'; render(); };
+    document.getElementById('open-print-btn').onclick = () => {
+      const pm = state.tab === 'solutions' ? state.solutionTab : (state.tab === 'de-ru' ? 'de-ru' : 'ru-de');
+      const lbl = pm === 'de-ru' ? 'DE → RU (Russisch)' : 'RU → DE (Deutsch)';
+      document.getElementById('print-cur-label').textContent = 'Arbeitsblatt ' + lbl;
+      document.getElementById('print-cur-sol-label').textContent = 'Lösungsblatt ' + lbl;
+      document.getElementById('print-modal').classList.add('open');
+    };
+    document.getElementById('close-print-btn').onclick = () => document.getElementById('print-modal').classList.remove('open');
+    document.getElementById('print-modal').onclick = (e) => { if (e.target.id === 'print-modal') e.target.classList.remove('open'); };
+    document.querySelectorAll('[data-print]').forEach(b => b.onclick = () => doPrint(b.dataset.print));
+
+    window.addEventListener('keydown', (e) => {
+      if (state.tab !== 'ru-de' && state.tab !== 'de-ru') return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (document.getElementById('print-modal').classList.contains('open')) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Backspace' || e.key === 'Delete') { e.preventDefault(); backspace(); return; }
+      if (e.key === 'Enter' || e.key === 'Tab') { e.preventDefault(); jumpWord(e.shiftKey ? -1 : 1); return; }
+      if (e.key.startsWith('Arrow') && state.activeCell) {
+        const [r, c] = state.activeCell.split(',').map(Number);
+        const dr = e.key === 'ArrowDown' ? 1 : (e.key === 'ArrowUp' ? -1 : 0);
+        const dc = e.key === 'ArrowRight' ? 1 : (e.key === 'ArrowLeft' ? -1 : 0);
+        const nk = cKey(r + dr, c + dc);
+        const m = MATRICES[state.tab];
+        if (m.letters.has(nk)) {
+          e.preventDefault();
+          const meta = m.letters.get(nk);
+          state.activeCell = nk;
+          const match = meta.words.find(w => dr !== 0 ? w.dir === 'down' : w.dir === 'across');
+          state.activeWordId = (match || meta.words[0]).id;
+          render();
+        }
+        return;
+      }
+      if (isValidChar(e.key, PUZZLES[state.tab].answerLang)) { e.preventDefault(); typeChar(e.key); }
+    });
+
+    render();
+  </script>
+</body>
+</html>
